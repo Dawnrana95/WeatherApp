@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "WeatherApp",
+    "name": "আবহাওয়া",
     "slug": "WeatherApp",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -24,17 +24,33 @@
       "output": "server",
       "favicon": "./assets/images/favicon.png"
     },
-    "plugins": [
-      "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
-        }
-      ]
-    ],
+   "plugins": [
+  "expo-router",
+  [
+    "expo-location",
+    {
+      "locationWhenInUsePermission": "আপনার এলাকার আবহাওয়া দেখাতে লোকেশন দরকার।"
+    }
+  ],
+  [
+    "expo-build-properties",
+    {
+      "android": {
+        "buildArchs": ["arm64-v8a"],
+        "enableProguardInReleaseBuilds": true,
+        "enableShrinkResourcesInReleaseBuilds": true
+      }
+    }
+  ],
+  [
+    "expo-splash-screen",
+    {
+      "backgroundColor": "#208AEF",
+      "image": "./assets/images/splash-icon.png",
+      "imageWidth": 76
+    }
+  ]
+],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
